@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables (KRITIČNO!)
+.env
+.env.local
+.env.*.local
+
+# Hardhat files
+cache/
+artifacts/
+
+# TypeChain files
+typechain/
+typechain-types/
+
+# solidity-coverage files
+coverage/
+coverage.json
+
+# Hardhat Ignition deployments
+ignition/deployments/chain-31337/
+ignition/deployments/chain-11155111/
+ignition/deployments/chain-1/
+
+# Test output
+test-results/
+*.test.log
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/
+
+# Sensitive data
+*.key
+*.pem
+private_keys.txt
+mnemonic.txt

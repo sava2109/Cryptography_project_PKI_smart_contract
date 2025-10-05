@@ -1,0 +1,1 @@
+async function main() { const secs = 90; await network.provider.send("evm_increaseTime", [secs]); await network.provider.send("evm_mine"); console.log("Advanced time by", secs, "seconds"); } main();
