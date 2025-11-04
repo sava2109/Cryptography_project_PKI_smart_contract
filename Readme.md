@@ -1,122 +1,255 @@
-# 🔐 Certificate Registry
+# PKI Certificate Registry - Blockchain Smart Contract System
 
-Blockchain-based PKI certificate registry system built with Ethereum smart contracts and React frontend.
+A decentralized Public Key Infrastructure (PKI) system built on Ethereum blockchain using Hardhat and React. This system allows secure certificate issuance, verification, and management through smart contracts.
 
-## 📋 Overview
+## � Features
 
-Decentralized Public Key Infrastructure (PKI) certificate management system that allows:
-- Certificate issuance by authorized entities (Owner role)
-- Certificate request workflow (users can request, owners approve/reject)
-- Certificate revocation
-- Public certificate validity verification
-- Immutable audit trail on Ethereum blockchain
+- **Certificate Issuance**: Issue digital certificates on blockchain
+- **Certificate Verification**: Verify certificate authenticity and validity
+- **Certificate Revocation**: Revoke compromised or expired certificates
+- **Request Management**: Handle certificate requests with approval workflow
+- **Modern UI**: Clean, responsive React interface
+- **MetaMask Integration**: Seamless wallet connection
+- **Local Development**: Full Hardhat local blockchain support
 
-## 🏗️ Tech Stack
+## 🛠️ Tech Stack
 
-**Blockchain:**
-- Solidity ^0.8.20
-- Hardhat development environment
-- OpenZeppelin (Ownable access control)
-- Ethers.js v6
+- **Smart Contract**: Solidity, Hardhat
+- **Frontend**: React.js, Web3.js
+- **Blockchain**: Ethereum (Local Hardhat Network)
+- **Wallet**: MetaMask
+- **Styling**: Modern CSS with clean design
 
-**Frontend:**
-- React 18
-- MetaMask integration (Web3 wallet)
-- Ethers.js for blockchain interaction
+## 📋 Prerequisites
 
-**Testing:**
-- Hardhat Test (Mocha/Chai)
-- 38 comprehensive tests covering all contract functionality
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js v18+
+- Node.js (v16+ recommended)
+- npm or yarn
 - MetaMask browser extension
 - Git
+- Public certificate validity verification
+## 🔧 Installation & Setup
 
-### Installation
-
-1. **Clone repository:**
+### 1. Clone Repository
 ```bash
 git clone https://github.com/NenadBolovic/Cryptography_project_PKI_smart_contract.git
-cd certificate-registry
+cd Cryptography_project_PKI_smart_contract
 ```
 
-2. **Install dependencies:**
+### 2. Setup Hardhat (Backend)
 ```bash
-# Backend (Hardhat)
-cd hardhat
-npm install
-
-# Frontend (React)
-cd ../frontend
+cd Hardhat
 npm install
 ```
 
-3. **Start local blockchain:**
+### 3. Setup React Frontend
 ```bash
-cd hardhat
+cd ../Front
+npm install
+```
+
+## 🚀 Running the Application
+
+### Terminal 1: Start Hardhat Node
+```bash
+cd Hardhat
 npx hardhat node
 ```
-Leave this terminal running.
+This starts local blockchain on `http://127.0.0.1:8545`
 
-4. **Deploy contract (new terminal):**
+### Terminal 2: Deploy Smart Contract
 ```bash
-cd hardhat
-npx hardhat ignition deploy ./ignition/modules/CertificateRegistry.ts --network localhost --reset
+cd Hardhat
+npx hardhat run scripts/deploy.js --network localhost
 ```
+This deploys CertificateRegistry contract and updates frontend ABI files.
 
-5. **Export ABI for frontend:**
-Copy ABI from Hardhat/ingition that is generated with deployment of contract.And paste it in CertReg.json in Front/src/ABI
-
-6. **Update frontend contract address:**
-Copy deployed address from step 4 and paste in:
-CertReg.json
-
-7. **Start frontend:**
+### Terminal 3: Start Frontend
 ```bash
-cd frontend
+cd Front
 npm start
 ```
-Open http://localhost:3000
+Frontend runs on `http://localhost:3000`
 
-8. **Connect MetaMask:**
-- Add network: Localhost 8545
-- Chain ID: 31337
-- Import test account (Any Account from Hardhat node output)
+## 🔐 MetaMask Configuration
 
-## 📖 Detailed Documentation
+1. Open MetaMask
+2. Add Custom Network:
+   - **Network Name**: Hardhat Local
+   - **RPC URL**: `http://127.0.0.1:8545`
+   - **Chain ID**: `31337`
+   - **Currency Symbol**: ETH
 
-- **[Deployment Guide](DEPLOYMENT.md)** - Local and testnet deployment instructions
-- **[Contract Documentation](hardhat/contracts/CertificateRegistry.sol)** - Smart contract code and inline docs
+3. Import test account (optional):
+   - Private Key: `0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80`
+   - This gives you 10,000 test ETH
+
+## 📖 Usage
+
+### 1. Connect Wallet
+- Click "Connect Wallet" button
+- MetaMask will prompt to connect
+- System automatically adds Hardhat network if needed
+
+### 2. Issue Certificate
+- Navigate to "Issue Panel"
+- Fill in certificate details:
+  - Subject address
+  - Certificate hash
+  - Expiry time
+- Click "Issue Certificate"
+
+### 3. Request Certificate
+- Use "Request Panel"
+- Fill request details:
+  - Certificate hash
+  - Expiry minutes
+  - Reason for request
+- Submit request for admin approval
+
+### 4. Query Certificate
+- Enter certificate hash in "Query Panel"
+- View certificate details and status
+- Check validity and expiration
+
+### 5. Manage Requests (Admin)
+- View pending requests
+- Approve or reject requests
+- Only contract owner can manage requests
+
+## 🏗️ Project Structure
+
+```
+├── Hardhat/                   # Smart contract development
+│   ├── contracts/
+│   │   └── CertificateReg.sol # Main smart contract
+│   ├── scripts/
+│   │   └── deploy.js          # Deployment script
+│   ├── test/                  # Contract tests
+│   └── hardhat.config.js      # Hardhat configuration
+│
+├── Front/                     # React frontend
+│   ├── src/
+│   │   ├── components/        # React components
+│   │   ├── Hooks/             # Custom React hooks
+│   │   ├── ABI/               # Contract ABI files
+│   │   └── utils/             # Utility functions
+│   └── public/                # Static assets
+│
+└── README.md                  # This file
+```
+
+## 📝 Smart Contract Functions
+
+### Public Functions
+- `issueCertificate(bytes32 certHash, address subject, uint256 expiresAt)`
+- `requestCertificate(bytes32 certHash, uint256 expiryMinutes, string reason)`
+- `getCertificate(bytes32 certHash)`
+- `isValid(bytes32 certHash)`
+- `exists(bytes32 certHash)`
+
+### Admin Functions
+- `approveRequest(bytes32 requestId)`
+- `rejectRequest(bytes32 requestId)`
+- `revokeCertificate(bytes32 certHash)`
 
 ## 🧪 Testing
 
+Run smart contract tests:
 ```bash
-cd hardhat
+cd Hardhat
 npx hardhat test
 ```
 
-**Expected output:** 38 passing tests
+## 🔄 Development Workflow
 
-## 🌐 Network Support
+1. **Make changes** to smart contract
+2. **Recompile**: `npx hardhat compile`
+3. **Deploy**: `npx hardhat run scripts/deploy.js --network localhost`
+4. **Frontend** automatically picks up new ABI and address
 
-- **Local (Hardhat):** Development and demos
-- **Sepolia Testnet:** Public testing environment
-- **Mainnet:** Production deployment (not recommended for this demo project)
+## 🛡️ Security Features
 
-## 📂 Project Structure
+- **Access Control**: Only authorized users can issue certificates
+- **Immutable Records**: Blockchain ensures certificate integrity  
+- **Revocation Support**: Compromised certificates can be revoked
+- **Expiry Validation**: Automatic expiry checking
+- **Hash Verification**: Certificate content verification via cryptographic hashes
 
+## 🌐 Networks Supported
+
+- **Local Development**: Hardhat Network (Chain ID: 31337)
+- **Future**: Ethereum Testnets (Sepolia, etc.)
+
+## 📚 API Reference
+
+### Certificate Structure
+```solidity
+struct Certificate {
+    bytes32 hash;
+    address subject;
+    address issuer;
+    uint256 issuedAt;
+    uint256 expiresAt;
+    bool revoked;
+}
 ```
-KRIPTO/
-├── hardhat/                  # Blockchain backend
-│   ├── contracts/            # Solidity smart contracts
-│   ├── test/                 # Contract tests (38 tests)
-│   ├── ignition/             # Deployment modules
-│   ├── scripts/              # Utility scripts
-│   └── hardhat.config.js     # Hardhat configuration
-│
+
+### Request Structure
+```solidity
+struct CertificateRequest {
+    bytes32 requestId;
+    address requester;
+    bytes32 certHash;
+    uint256 expiryMinutes;
+    string reason;
+    uint256 requestedAt;
+    RequestStatus status;
+}
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
+
+## 📜 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 👥 Authors
+
+- **Nenad Bolovic** - [GitHub](https://github.com/NenadBolovic)
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+1. **MetaMask Connection Failed**
+   - Ensure Hardhat node is running
+   - Check network configuration in MetaMask
+   - Verify RPC URL: `http://127.0.0.1:8545`
+
+2. **Contract Not Found**
+   - Redeploy contract: `npx hardhat run scripts/deploy.js --network localhost`
+   - Check if ABI file is updated in `Front/src/ABI/CertReg.json`
+
+3. **Transaction Fails**
+   - Check account balance (need ETH for gas)
+   - Verify you're connected to Hardhat network
+   - Check contract permissions (admin functions require ownership)
+
+## 📞 Support
+
+For support and questions:
+- Create an issue on GitHub
+- Contact: [Repository Issues](https://github.com/NenadBolovic/Cryptography_project_PKI_smart_contract/issues)
+
+---
+
+**Built with ❤️ using Blockchain Technology**
 └── frontend/                 # React frontend
     ├── src/
     │   ├── Components/       # React components
